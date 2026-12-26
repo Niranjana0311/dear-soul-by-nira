@@ -1,0 +1,267 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap');
+
+:root {
+    --lavender: #b9a2e8;
+    --deep-lavender: #8063b5;
+    --light-lavender: #eee8fa;
+    --pale-lavender: #f8f5ff;
+    --white: #ffffff;
+    --text: #51445f;
+    --muted: #93879f;
+    --border: #eee7f5;
+    --green: #6c9b7d;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: 'DM Sans', sans-serif;
+    background: linear-gradient(135deg, #faf7ff, #f1ebfc, #fffafd);
+    color: var(--text);
+    min-height: 100vh;
+}
+
+/* Login page */
+
+.admin-login {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+}
+
+.login-card {
+    width: 100%;
+    max-width: 420px;
+    padding: 45px 35px;
+    text-align: center;
+    background: rgba(255,255,255,0.92);
+    border: 1px solid var(--border);
+    border-radius: 25px;
+    box-shadow: 0 15px 45px rgba(128,99,181,0.10);
+}
+
+.login-card h1 {
+    font-family: 'Playfair Display', serif;
+    color: var(--deep-lavender);
+    font-size: 34px;
+}
+
+.login-card p {
+    color: var(--muted);
+}
+
+.login-card label {
+    display: block;
+    text-align: left;
+    margin: 18px 0 8px;
+}
+
+.login-card input {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    outline: none;
+    font: inherit;
+}
+
+.login-card input:focus {
+    border-color: var(--lavender);
+}
+
+/* Main dashboard */
+
+#dashboard {
+    width: min(1100px, 92%);
+    margin: 45px auto;
+}
+
+#dashboard h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 38px;
+    color: var(--deep-lavender);
+    margin-bottom: 5px;
+}
+
+#dashboard h2 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 400;
+    color: var(--muted);
+    margin-top: 0;
+}
+
+#totalMessages {
+    display: inline-block;
+    padding: 12px 20px;
+    background: var(--light-lavender);
+    border-radius: 30px;
+    color: var(--deep-lavender);
+    font-weight: 600;
+}
+
+/* Search and filter */
+
+#searchInput,
+#categoryFilter {
+    padding: 13px 16px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: white;
+    color: var(--text);
+    font: inherit;
+    margin: 12px 8px 20px 0;
+    outline: none;
+}
+
+#searchInput {
+    width: min(320px, 100%);
+}
+
+#searchInput:focus,
+#categoryFilter:focus {
+    border-color: var(--lavender);
+}
+
+/* Message cards */
+
+.message-card {
+    background: rgba(255,255,255,0.95);
+    padding: 25px;
+    margin: 20px 0;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    box-shadow: 0 8px 25px rgba(128,99,181,0.07);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.message-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px rgba(128,99,181,0.12);
+}
+
+.message-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    color: var(--deep-lavender);
+    margin-top: 0;
+}
+
+.message-card p {
+    line-height: 1.7;
+    color: var(--muted);
+}
+
+.message-content {
+    background: var(--pale-lavender);
+    border-radius: 15px;
+    padding: 20px;
+    margin: 20px 0;
+}
+
+.message-section {
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.message-section:last-child {
+    border-bottom: none;
+}
+
+.message-section h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 19px;
+    color: var(--deep-lavender);
+    margin: 0 0 8px;
+}
+
+.message-section p {
+    color: var(--text);
+    line-height: 1.8;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    margin: 0;
+}
+
+/* Buttons */
+
+button {
+    font-family: 'DM Sans', sans-serif;
+    cursor: pointer;
+    border: none;
+    border-radius: 25px;
+    padding: 12px 20px;
+    margin: 6px 5px 6px 0;
+    background: var(--lavender);
+    color: white;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+button:hover {
+    background: var(--deep-lavender);
+    transform: translateY(-1px);
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.open-button {
+    background: var(--deep-lavender);
+}
+
+.read-button {
+    background: #8caf99;
+}
+
+.delete-button {
+    background: #d69aa9;
+}
+
+#logoutButton {
+    display: block;
+    margin: 35px 0;
+    background: #a58acb;
+}
+
+.message-card hr {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin-top: 22px;
+}
+
+/* Mobile layout */
+
+@media (max-width: 600px) {
+    #dashboard {
+        width: 92%;
+        margin: 25px auto;
+    }
+
+    #dashboard h1 {
+        font-size: 30px;
+    }
+
+    .message-card {
+        padding: 18px;
+    }
+
+    #searchInput {
+        width: 100%;
+    }
+
+    #categoryFilter {
+        width: 100%;
+    }
+
+    .login-card {
+        padding: 35px 22px;
+    }
+}

@@ -1,0 +1,299 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5eff8">
+  <meta name="description" content="Dear Soul — Your feelings have a home here.">
+  <title>Dear Soul ♡ | Your Feelings Have a Home</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="script.js"></script>
+</head>
+
+<body>
+  <div class="paper-texture"></div>
+
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="Dear Soul home">
+      <span class="brand-mark">✿</span>
+      <span>dear soul</span>
+      <span class="brand-heart">♡</span>
+    </a>
+
+    <button class="music-toggle" id="musicToggle" type="button" aria-pressed="false">
+      <span class="music-icon" id="musicIcon">♫</span>
+      <span id="musicLabel">Play a little music</span>
+    </button>
+  </header>
+
+  <main>
+    <!-- WELCOME SECTION -->
+    <section class="hero section-wrap" id="home">
+      <div class="hero-flower flower-one">✿</div>
+      <div class="hero-flower flower-two">✾</div>
+      <div class="hero-flower flower-three">❀</div>
+
+      <div class="hero-content">
+        <p class="eyebrow"><span></span> A LITTLE CORNER OF THE INTERNET <span></span></p>
+
+        <p class="handwritten hero-pretitle">A place for all the words...</p>
+
+        <h1>Dear <span>Soul</span><i>♡</i></h1>
+
+        <p class="hero-subtitle">
+          Your feelings have a home here.
+        </p>
+
+        <div class="hero-divider">
+          <span>❧</span>
+        </div>
+
+        <p class="hero-description">
+          Some words are too precious to keep inside.
+          Some memories deserve to be written down.
+          And some feelings simply need a little space to breathe.
+        </p>
+
+        <p class="handwritten hero-note">
+          This little space is for all of them.
+        </p>
+
+        <a href="#write" class="primary-button">
+          Leave a little piece of your heart
+          <span>♡</span>
+        </a>
+
+        <p class="scroll-note">take your time · there's no rush</p>
+      </div>
+
+      <div class="hero-envelope" aria-hidden="true">
+        <div class="envelope-back"></div>
+        <div class="envelope-letter">a little note<br>for a dear soul</div>
+        <div class="envelope-front"></div>
+        <div class="envelope-flap"></div>
+        <div class="envelope-seal">♡</div>
+      </div>
+    </section>
+
+    <!-- INTRODUCTION -->
+    <section class="intro-section section-wrap">
+      <div class="section-heading">
+        <span class="tiny-flower">✿</span>
+        <p class="eyebrow">BEFORE YOU BEGIN</p>
+        <h2>A few words from the heart</h2>
+      </div>
+
+      <div class="intro-paper">
+        <span class="paper-corner">❀</span>
+        <p class="handwritten intro-greeting">Hello, lovely soul,</p>
+        <p>
+          Thank you for finding your way here. This is a small, personal
+          space where you can share the things you've been meaning to say.
+          It could be a memory, a confession, a thank you, an apology,
+          or simply a little message.
+        </p>
+        <p>
+          Write in your own words. They don't have to be perfect.
+          They just have to be yours.
+        </p>
+        <strong>With love, Nira 💜</strong></p>
+      </div>
+    </section>
+
+    <!-- WRITING FORM -->
+    <section class="writing-section section-wrap" id="write">
+      <div class="section-heading">
+        <span class="tiny-flower">✿</span>
+        <p class="eyebrow">YOUR LITTLE SPACE</p>
+        <h2>Let's put your feelings into words</h2>
+        <p class="section-description">
+          Fill in each little page below. Every thought matters.
+        </p>
+      </div>
+
+      <form id="messageForm">
+        <!-- SENDER DETAILS -->
+        <div class="details-paper">
+          <div class="paper-label">THE PERSON BEHIND THE WORDS</div>
+          <h3 class="handwritten details-title">First, tell me about you...</h3>
+
+          <div class="field-group">
+            <label for="senderName">Your name <span class="required">*</span></label>
+            <input
+              type="text"
+              id="senderName"
+              name="senderName"
+              maxlength="60"
+              placeholder="What should I call you?"
+              autocomplete="name"
+              required
+            >
+          </div>
+
+          <div class="field-group">
+            <label for="relationship">What am I to you?</label>
+            <input
+              type="text"
+              id="relationship"
+              name="relationship"
+              maxlength="100"
+              placeholder="Write whatever feels right... (optional)"
+            >
+            <div class="field-hint">A friend, a stranger, someone special... anything you wish.</div>
+          </div>
+        </div>
+
+        <!-- FORM PROGRESS -->
+        <div class="progress-paper">
+          <div class="progress-top">
+            <span class="progress-title">Your pages</span>
+            <span id="progressText">0 of 9 completed</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+          <p class="progress-note handwritten">One page at a time. You're doing lovely. ♡</p>
+        </div>
+
+        <!-- CATEGORY 1 -->
+        <article class="writing-card">
+          <div class="card-topline"><span>01</span><span>✿</span></div>
+          <p class="card-kicker">A SMALL HELLO</p>
+          <h3>A Little Message</h3>
+          <p class="card-prompt">If you could tell me one little thing right now, what would it be?</p>
+          <textarea id="littleMessage" name="littleMessage" maxlength="500" placeholder="Dear soul, I just wanted to tell you..." required></textarea>
+          <div class="textarea-footer"><span>Every little word counts.</span><span class="counter">0 / 500</span></div>
+        </article>
+
+        <!-- CATEGORY 2 -->
+        <article class="writing-card">
+          <div class="card-topline"><span>02</span><span>♡</span></div>
+          <p class="card-kicker">A LITTLE COURAGE</p>
+          <h3>A Confession</h3>
+          <p class="card-prompt">Is there something you've wanted to tell me but never found the right moment?</p>
+          <textarea id="confession" name="confession" maxlength="500" placeholder="I've been wanting to tell you..." required></textarea>
+          <div class="textarea-footer"><span>Be honest with your heart.</span><span class="counter">0 / 500</span></div>
+        </article>
+
+        <!-- CATEGORY 3 -->
+        <article class="writing-card">
+          <div class="card-topline"><span>03</span><span>❀</span></div>
+          <p class="card-kicker">A MOMENT TO KEEP</p>
+          <h3>A Memory</h3>
+          <p class="card-prompt">What's one moment with me that still lives in your heart?</p>
+          <textarea id="memory" name="memory" maxlength="500" placeholder="Do you remember the time when..." required></textarea>
+          <div class="textarea-footer"><span>Some moments stay forever.</span><span class="counter">0 / 500</span></div>
+        </article>
+
+        <!-- CATEGORY 4 -->
+        <article class="writing-card">
+          <div class="card-topline"><span>04</span><span>✧</span></div>
+          <p class="card-kicker">A HEART FULL OF GRATITUDE</p>
+          <h3>A Thank You</h3>
+          <p class="card-prompt">Is there something you are thankful to me for?</p>
+          <textarea id="thankYou" name="thankYou" maxlength="500" placeholder="Thank you for..." required></textarea>
+          <div class="textarea-footer"><span>Gratitude is a beautiful thing.</span><span class="counter">0 / 500</span></div>
+        </article>
+
+        <!-- CATEGORY 5 -->
+        <article class="writing-card">
+          <div class="card-topline"><span>05</span><span>☾</span></div>
+          <p class="card-kicker">A WISH FROM YOUR HEART</p>
+          <h3>A Little Wish</h3>
+          <p class="card-prompt">What is one wish you have for me?</p>
+          <textarea id="littleWish" name="littleWish" maxlength="500" placeholder="I hope that one day you..." required></textarea>
+          <div class="textarea-footer"><span>Send a little hope my way.</span><span class="counter">0 / 500</span></div>
+        </article>
+
+        <!-- CATEGORY 6 -->
+        <article class="writing-card">
+          <div class="card-topline"><span>06</span><span>❧</span></div>
+          <p class="card-kicker">WORDS THAT NEED TO BE SAID</p>
+          <h3>An Apology</h3>
+          <p class="card-prompt">Is there something you wish you could say sorry for?</p>
+          <textarea id="apology" name="apology" maxlength="500" placeholder="I'm sorry for..." required></textarea>
+          <div class="textarea-footer"><span>It takes courage to say it.</span><span class="counter">0 / 500</span></div>
+        </article>
+
+        <!-- CATEGORY 7 -->
+        <article class="writing-card">
+          <div class="card-topline"><span>07</span><span>✉</span></div>
+          <p class="card-kicker">THE UNSAID WORDS</p>
+          <h3>Something I Never Said</h3>
+          <p class="card-prompt">What words have you kept to yourself all this time?</p>
+          <textarea id="neverSaid" name="neverSaid" maxlength="500" placeholder="There is something I've never told you..." required></textarea>
+          <div class="textarea-footer"><span>Let the words find their way out.</span><span class="counter">0 / 500</span></div>
+        </article>
+
+        <!-- CATEGORY 8 -->
+        <article class="writing-card special-card">
+          <div class="card-topline"><span>08</span><span>☆</span></div>
+          <p class="card-kicker">A PAGE THROUGH TIME</p>
+          <h3>Before 2026 Ends...</h3>
+          <p class="card-prompt">Before this year becomes a memory, is there anything you want to tell me?</p>
+          <textarea id="before2026" name="before2026" maxlength="500" placeholder="Before 2026 ends, I want you to know..." required></textarea>
+          <div class="textarea-footer"><span>This page will always be here.</span><span class="counter">0 / 500</span></div>
+        </article>
+
+        <!-- CATEGORY 9 -->
+        <article class="writing-card letter-card">
+          <div class="card-topline"><span>09</span><span>💌</span></div>
+          <p class="card-kicker">THE MOST PERSONAL PAGE</p>
+          <h3>A Letter to You</h3>
+          <p class="card-prompt">Take your time. Write as much as your heart wants to say.</p>
+          <div class="letter-paper">
+            <p class="handwritten letter-dear">Dear Soul,</p>
+            <textarea id="letter" name="letter" maxlength="5000" placeholder="I don't know where to begin, but there are so many things I want to tell you..." required></textarea>
+            <p class="handwritten letter-ending">With love,</p>
+          </div>
+          <div class="textarea-footer"><span>A letter can hold a thousand feelings.</span><span class="counter">0 / 5000</span></div>
+        </article>
+
+        <div class="form-ending">
+          <p class="handwritten ending-line">And that's all for now...</p>
+          <p>Take one last breath, read your words again, and send them when you're ready.</p>
+          <button class="submit-button" id="submitButton" type="submit">
+            <span id="submitButtonText">Send with love</span>
+            <span>♡</span>
+          </button>
+          <p class="privacy-note">Your words are sent privately to my little inbox.</p>
+          <p id="formStatus" class="form-status" role="status" aria-live="polite"></p>
+        </div>
+      </form>
+    </section>
+
+    <!-- SUCCESS SCREEN -->
+    <section class="success-section" id="successSection" hidden>
+      <div class="success-card">
+        <div class="success-sparkles">✧　✿　♡　✿　✧</div>
+        <div class="success-envelope">💌</div>
+        <p class="eyebrow">A LITTLE NOTE HAS BEEN SENT</p>
+        <h2>Your words are on their way.</h2>
+        <p class="handwritten success-handwritten">Thank you for sharing a piece of your heart.</p>
+        <p class="success-copy">
+          Your message has been safely tucked into my little inbox.
+          Thank you for trusting this space with your words.
+        </p>
+        <div class="success-divider">❧</div>
+        <p class="handwritten success-signoff">Until our words meet again ♡</p>
+        <a class="back-home-button" href="#home">Return to the beginning</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-flower">✿</div>
+    <p class="handwritten footer-note">Made of feelings, sealed with love.</p>
+    <p>Dear Soul <span>♡</span></p>
+    <small>Your feelings have a home here.</small>
+  </footer>
+
+  <button class="back-to-top" id="backToTop" type="button" aria-label="Back to top">↑</button>
+</body>
+</html>
